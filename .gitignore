@@ -20,7 +20,11 @@ yarn-error.log*
 pnpm-debug.log*
 .env
 .env.*
+!.env.example
 *.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
 
 # OS / editor
 .DS_Store
