@@ -1,7 +1,7 @@
 # 长辈掌上助手（elderly-assistant）比赛真机逐镜头演示剧本
 
 > **文档定位**：比赛现场可直接照单执行的真机演示导演剧本 + Android 测试工程师验收运行手册（Runbook）。
-> **规范基准**：严格对齐 `CONTEXT.md` 规范术语、`docs/adr/0001~0003` 架构决策、`docs/review.md` 风险修正与 `docs/spec.md` v1.0 规格契约。
+> **规范基准**：严格对齐 `GLOSSARY.md` 规范术语、`docs/adr/0001~0003` 架构决策、`docs/review.md` 风险修正与 `docs/spec.md` v1.0 规格契约。
 > **标准时长**：5 分 00 秒（300 秒，完整覆盖 `spec.md §8` 全部 5 条 DoD 端到端验收用例 + P1 核心亮点）；文末附 3 分钟快剪版裁剪指引。
 
 ---

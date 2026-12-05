@@ -26,7 +26,7 @@
 
 ## 文档
 
-- [CONTEXT.md](./CONTEXT.md) — 术语表（产品内所有专有名词的规范定义）
+- [GLOSSARY.md](./GLOSSARY.md) — 术语表（产品内所有专有名词的规范定义）
 - [docs/spec.md](./docs/spec.md) — **规格说明书**：技术基线、8 个模块规格、SQLite 表结构、REST/SSE 接口契约、降级矩阵、4 周排期与分工、端到端验收标准
 - [docs/review.md](./docs/review.md) — 架构评审意见：Android 权限边界、保活、隐私脱敏等高危问题与修正（已吸收进 spec）
 - [docs/demo-script.md](./docs/demo-script.md) — 比赛逐镜头演示剧本：5 分钟时间轴、赛前 Checklist、翻车预案、答辩问答
