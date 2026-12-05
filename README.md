@@ -30,6 +30,7 @@
 - [docs/spec.md](./docs/spec.md) — **规格说明书**：技术基线、8 个模块规格、SQLite 表结构、REST/SSE 接口契约、降级矩阵、4 周排期与分工、端到端验收标准
 - [docs/review.md](./docs/review.md) — 架构评审意见：Android 权限边界、保活、隐私脱敏等高危问题与修正（已吸收进 spec）
 - [docs/demo-script.md](./docs/demo-script.md) — 比赛逐镜头演示剧本：5 分钟时间轴、赛前 Checklist、翻车预案、答辩问答
+- [.scratch/elderly-assistant/tickets/](./.scratch/elderly-assistant/tickets/) — **23 张任务卡**（垂直切片 + 阻塞关系 + 4 人分工），开发从这里认领
 - [docs/adr/](./docs/adr/) — 架构决策记录
   - [0001 为什么做桌面 + 悬浮引导](./docs/adr/0001-安卓桌面与悬浮引导形态.md)
   - [0002 为什么引擎以脚本为主、大模型兜底](./docs/adr/0002-引导引擎脚本为主大模型兜底.md)
