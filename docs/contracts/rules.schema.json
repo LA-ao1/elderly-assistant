@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LA-ao1/elderly-assistant/docs/contracts/rules.schema.json",
+  "title": "反诈规则 JSON Schema（热更新 rules 载荷）",
+  "description": "002 契约冻结：GET /rules/latest 返回的 rules 对象格式，与 spec §3.5.3 对齐；端侧先做 Schema 与 SHA-256 校验，通过才原子写入并热重载，验证失败保留旧版本。",
+  "type": "object",
+  "required": ["version", "updated_at", "keyword_rules"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1, "description": "规则版本号，单调递增；端侧携带当前版本请求 GET /rules/latest?version=" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "blocked_phone_prefixes": { "type": "array", "items": { "type": "string" }, "description": "拦截的来电号码前缀，如 00、+00、9521" },
+    "blocked_phones": { "type": "array", "items": { "type": "string" }, "description": "精确拦截的号码" },
+    "keyword_rules": { "type": "array", "items": { "$ref": "#/$defs/keyword_rule" }, "description": "短信/通知关键词本地初筛规则" },
+    "url_patterns": { "type": "array", "items": { "type": "string" }, "description": "恶意链接正则，如 http://.*\\.(xyz|top|cc)/" }
+  },
+  "$defs": {
+    "keyword_rule": {
+      "type": "object",
+      "required": ["id", "pattern", "score", "category"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,31}$" },
+        "pattern": { "type": "string", "minLength": 1, "description": "关键词组/正则，端侧本地初筛匹配" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "命中加分；本地初筛分值 >= 50 时直接按 MEDIUM 降级警示" },
+        "category": { "type": "string", "minLength": 1, "description": "诈骗类别，透传至预警事件与复核结果" }
+      }
+    }
+  }
+}
