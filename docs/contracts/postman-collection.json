@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "长辈掌上助手 002 契约冻结 Mock 集合",
+    "description": "与 docs/contracts/API-CONTRACT.md 逐字一致。导入 Postman/Apifox 后可用本集合直接生成 Mock Server，端侧无需真实服务端即可开发；四类错误码用例见最后一个分组。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3000/api/v1" },
+    { "key": "token", "value": "mock-token" }
+  ],
+  "item": [
+    { "name": "一、认证与看护绑定", "item": [
+      {"name":"01 POST /auth/register","request":{"method":"POST","url":"{{baseUrl}}/auth/register"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"family_token\":\"mock_family_token\",\"user\":{},\"family\":{}},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"02 POST /auth/login","request":{"method":"POST","url":"{{baseUrl}}/auth/login"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"family_token\":\"mock_family_token\",\"user\":{},\"family\":{}},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"03 POST /family/bind-code","request":{"method":"POST","url":"{{baseUrl}}/family/bind-code"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"code\":\"483920\",\"qr_payload\":\"mock_qr_payload\",\"expires_at\":1796460557128},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"04 POST /elder/bind","request":{"method":"POST","url":"{{baseUrl}}/elder/bind"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"elder_device_token\":\"mock_elder_token\",\"family_id\":\"fam_001\",\"family_name\":\"李家\",\"guard_pin\":\"1234\",\"emergency_phone\":\"13800138000\"},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"05 POST /elder/heartbeat","request":{"method":"POST","url":"{{baseUrl}}/elder/heartbeat"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"server_time\":1796460557128,\"latest_rule_version\":1,\"pending_bills_count\":0},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"06 GET /family/overview","request":{"method":"GET","url":"{{baseUrl}}/family/overview"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"family\":{},\"devices\":[],\"unread_alerts_count\":0,\"pending_bills_count\":0},\"request_id\":\"req_20261205_0001\"}"}]}
+    ]},
+    { "name": "二、诈骗防护与规则热更新", "item": [
+      {"name":"07 GET /rules/latest","request":{"method":"GET","url":"{{baseUrl}}/rules/latest?version=1"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"has_update\":false,\"version\":1,\"sha256\":\"mock_sha256\",\"rules\":{\"version\":1,\"updated_at\":\"2026-12-05T12:00:00Z\",\"keyword_rules\":[]}},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"08 POST /fraud/review","request":{"method":"POST","url":"{{baseUrl}}/fraud/review"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"is_fraud\":false,\"risk_level\":\"LOW\",\"category\":\"\",\"reason_for_elder\":\"没有发现风险\",\"alert_id\":null},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"09 POST /alerts","request":{"method":"POST","url":"{{baseUrl}}/alerts"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"alert_id\":\"alt_001\",\"created_at\":1796460557128},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"10 GET /alerts","request":{"method":"GET","url":"{{baseUrl}}/alerts?status=NEW&limit=20"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"items\":[]},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"11 PATCH /alerts/:id/ack","request":{"method":"PATCH","url":"{{baseUrl}}/alerts/alt_001/ack"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"id\":\"alt_001\",\"status\":\"ACKNOWLEDGED\"},\"request_id\":\"req_20261205_0001\"}"}]}
+    ]},
+    { "name": "三、生活缴费闭环", "item": [
+      {"name":"12 POST /bills","request":{"method":"POST","url":"{{baseUrl}}/bills"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"bill\":{\"id\":\"bil_001\",\"bill_type\":\"ELECTRICITY\",\"amount_cents\":12800,\"status\":\"PENDING\"}},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"13 GET /bills","request":{"method":"GET","url":"{{baseUrl}}/bills"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"items\":[]},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"14 PATCH /bills/:id/status","request":{"method":"PATCH","url":"{{baseUrl}}/bills/bil_001/status"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"bill\":{\"id\":\"bil_001\",\"status\":\"PAID\"}},\"request_id\":\"req_20261205_0001\"}"}]}
+    ]},
+    { "name": "四、语音与兜底引导代理", "item": [
+      {"name":"15 POST /asr/recognize","request":{"method":"POST","url":"{{baseUrl}}/asr/recognize"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"text\":\"我想发红包\",\"duration_ms\":1200},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"16 POST /guide/intent","request":{"method":"POST","url":"{{baseUrl}}/guide/intent"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"mode\":\"SCRIPT\",\"script_id\":\"wx_red_packet\",\"task_goal\":\"发红包\"},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"17 POST /guide/fallback","request":{"method":"POST","url":"{{baseUrl}}/guide/fallback"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"action\":\"CLICK\",\"mark_id\":3,\"narration\":\"请点这里\",\"confidence\":0.86},\"request_id\":\"req_20261205_0001\"}"}]}
+    ]},
+    { "name": "五、家人端实时同步与新闻", "item": [
+      {"name":"18 GET /family/events/stream","request":{"method":"GET","url":"{{baseUrl}}/family/events/stream"},"response":[{"name":"SSE 事件流","status":"OK","code":200,"body":"event: NEW_ALERT\ndata: {\"alert_id\":\"alt_001\",\"risk_level\":\"HIGH\"}\n\nevent: HEARTBEAT\ndata: {\"server_time\":1796460557128}"}]},
+      {"name":"19 GET /family/sync","request":{"method":"GET","url":"{{baseUrl}}/family/sync?since=1796460000000"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"alerts\":[],\"bills\":[],\"devices\":[],\"server_time\":1796460557128},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"20 GET /news","request":{"method":"GET","url":"{{baseUrl}}/news?category=HEALTH&limit=15"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"items\":[]},\"request_id\":\"req_20261205_0001\"}"}]},
+      {"name":"21 GET /health（001 已交付）","request":{"method":"GET","url":"{{baseUrl}}/health"},"response":[{"name":"成功","status":"OK","code":200,"body":"{\"code\":0,\"message\":\"ok\",\"data\":{\"status\":\"healthy\",\"server_time\":1796460557128},\"request_id\":\"req_20261205_0001\"}"}]}
+    ]},
+    { "name": "六、四类错误码用例（验收必测）", "item": [
+      {"name":"E1 鉴权失败 40101","request":{"method":"GET","url":"{{baseUrl}}/family/overview"},"response":[{"name":"Token 无效或过期","status":"Unauthorized","code":401,"body":"{\"code\":40101,\"message\":\"请重新登录\",\"data\":null,\"request_id\":\"req_20261205_0002\"}"}]},
+      {"name":"E2 码过期 40401","request":{"method":"POST","url":"{{baseUrl}}/elder/bind"},"response":[{"name":"绑定码无效/过期","status":"Not Found","code":404,"body":"{\"code\":40401,\"message\":\"二维码已过期，请让家人重新生成\",\"data\":null,\"request_id\":\"req_20261205_0003\"}"}]},
+      {"name":"E3 复核超时 50201","request":{"method":"POST","url":"{{baseUrl}}/fraud/review"},"response":[{"name":"上游 AI 超时","status":"Bad Gateway","code":502,"body":"{\"code\":50201,\"message\":\"复核超时，已按本地规则处理\",\"data\":null,\"request_id\":\"req_20261205_0004\"}"}]},
+      {"name":"E4 限流 42901","request":{"method":"POST","url":"{{baseUrl}}/asr/recognize"},"response":[{"name":"上游限流","status":"Too Many Requests","code":429,"body":"{\"code\":42901,\"message\":\"服务繁忙，请稍后再试\",\"data\":null,\"request_id\":\"req_20261205_0005\"}"}]}
+    ]}
+  ]
+}

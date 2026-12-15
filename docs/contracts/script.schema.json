@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LA-ao1/elderly-assistant/docs/contracts/script.schema.json",
+  "title": "教学脚本 JSON Schema（assets/scripts/*.json）",
+  "description": "002 契约冻结：端侧预置教学脚本统一格式，与 spec §3.3.2 样例对齐；后续变更需走 ADR 或 Issue 并经三人评审。",
+  "type": "object",
+  "required": ["script_id", "title", "keywords", "target_package", "entry_action", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "script_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,31}$", "description": "脚本唯一标识；首批 4 个预置脚本：wx_red_packet / wx_scan / wx_video_call / hospital_register" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "keywords": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "离线关键词与模糊匹配词，供 §3.3.1 语音意图匹配使用" },
+    "target_package": { "type": "string", "minLength": 1, "description": "目标应用包名，例如 com.tencent.mm" },
+    "entry_action": { "type": "string", "enum": ["LAUNCH_APP"] },
+    "sensitive_stop_pages": { "type": "array", "items": { "type": "string" }, "description": "敏感页面类名；命中即停止引导（红线 1/2：支付密码页前强制停引导，严禁读屏/截屏/自动点）" },
+    "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["step_id", "narration", "expected_action", "timeout_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "step_id": { "type": "integer", "minimum": 1 },
+        "narration": { "type": "string", "minLength": 1, "description": "给老人听的引导话术，同步 TTS 播报" },
+        "target": { "$ref": "#/$defs/target" },
+        "expected_action": { "type": "string", "enum": ["CLICK", "SCROLL_DOWN", "INPUT", "DONE"] },
+        "advance_condition": { "$ref": "#/$defs/advance_condition" },
+        "timeout_ms": { "type": "integer", "minimum": 0, "maximum": 30000, "default": 15000 },
+        "deviation_hint": { "type": "string", "description": "超时或走偏时的纠正话术" },
+        "is_terminal": { "type": "boolean", "default": false, "description": "终态步骤，引导结束" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["type", "value", "match"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["TEXT", "CONTENT_DESC", "RESOURCE_ID", "MARK_ID"] },
+        "value": { "type": "string" },
+        "match": { "type": "string", "enum": ["EXACT", "CONTAINS", "REGEX"] }
+      }
+    },
+    "advance_condition": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["WINDOW_CLASS_CONTAINS", "TEXT_APPEARS", "NONE"] },
+        "values": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
