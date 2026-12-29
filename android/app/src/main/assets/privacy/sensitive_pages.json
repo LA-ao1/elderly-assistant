@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "banking_packages": [
+    "com.icbc",
+    "com.icbc.im",
+    "com.chinamworld.main",
+    "com.ccb.loongpay",
+    "com.android.bankabc",
+    "com.chinamworld.bocmbci",
+    "cmb.pb",
+    "com.cmbchina.ccd.pluto.cmbActivity",
+    "com.bankcomm.Bankcomm",
+    "com.yitong.mbank.psbc",
+    "com.unionpay",
+    "com.pingan.paces.ccms",
+    "cn.com.spdb.mobilebank.per",
+    "com.ecitic.bank.mobile",
+    "cn.com.cmbc.newmbank",
+    "com.cebbank.mobile.cemb",
+    "com.hxb.mobile.client",
+    "com.cib.cibmb",
+    "com.cgbchina.xpt",
+    "com.mybank.android.phone",
+    "com.webank.wemoney"
+  ],
+  "banking_package_prefixes": [
+    "com.icbc.",
+    "com.ccb.",
+    "com.boc.",
+    "com.cmbchina.",
+    "com.bankcomm.",
+    "com.unionpay.",
+    "com.cebbank.",
+    "com.cib.",
+    "cn.com.spdb.",
+    "cn.com.cmbc.",
+    "com.pingan.bank"
+  ],
+  "banking_package_keywords": [
+    "mobilebank",
+    "mbank",
+    "ebank",
+    "bankabc",
+    "unionpay"
+  ],
+  "payment_activity_keywords": [
+    "WalletPayUI",
+    "RemittanceUI",
+    "WalletPayPwdUI",
+    "WalletCheckPwdUI",
+    "WalletPwdConfirmUI",
+    "WalletBalanceFetchPwdUI",
+    "WalletBindCard",
+    "LuckMoneyPayUI",
+    "MspAppActivity",
+    "H5PayActivity",
+    "CashierActivity",
+    "FlyBirdWindowActivity",
+    "PayPwd",
+    "PayPassword",
+    "SafeKeyboard",
+    "SecurityKeyboard",
+    "PasswordKeyboard",
+    "TransferConfirm",
+    "PaymentConfirm"
+  ],
+  "payment_text_keywords": [
+    "请输入支付密码",
+    "输入支付密码",
+    "请输入6位支付密码",
+    "确认支付密码",
+    "安全键盘",
+    "微信支付安全键盘",
+    "支付宝安全键盘",
+    "指纹支付",
+    "面容支付"
+  ],
+  "system_lock_packages": [
+    "com.android.keychain",
+    "com.android.credentialmanager"
+  ],
+  "system_lock_activity_keywords": [
+    "ChooseLockPassword",
+    "ChooseLockPattern",
+    "ChooseLockPin",
+    "ConfirmLockPassword",
+    "ConfirmLockPattern",
+    "ConfirmDeviceCredential",
+    "BiometricEnroll",
+    "FingerprintEnroll",
+    "KeyguardBouncer",
+    "StatusBarKeyguard",
+    "LockScreenPassword",
+    "CredentialStorage"
+  ],
+  "system_lock_text_keywords": [
+    "输入锁屏密码",
+    "设置锁屏密码",
+    "验证锁屏密码",
+    "输入PIN码",
+    "绘制解锁图案"
+  ],
+  "otp_activity_keywords": [
+    "SmsVerifyCode",
+    "OtpVerifyActivity",
+    "VerifyCodeActivity",
+    "AuthCodeActivity",
+    "CaptchaVerifyActivity"
+  ],
+  "otp_text_keywords": [
+    "请输入短信验证码",
+    "输入短信验证码",
+    "输入手机验证码",
+    "请输入动态密码",
+    "请输入6位验证码",
+    "请输入4位验证码"
+  ]
+}
