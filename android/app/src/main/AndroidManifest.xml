@@ -139,6 +139,15 @@
                 android:value="elderly_safety_guardian_realtime_alerts" />
         </service>
 
+        <!-- Phase 2 (P2): Local Medication Reminder Alarm Receiver (AlarmManager + Boot Restore) -->
+        <receiver
+            android:name=".elder.MedicationAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>
