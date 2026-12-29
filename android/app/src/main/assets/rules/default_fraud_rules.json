@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-05T12:00:00Z",
+  "blocked_phone_prefixes": [
+    "00",
+    "+00",
+    "9521",
+    "170",
+    "171"
+  ],
+  "blocked_phones": [
+    "17000000000",
+    "0085299998888"
+  ],
+  "keyword_rules": [
+    {
+      "id": "kw_police",
+      "pattern": "公检法|通缉令|安全账户|涉嫌洗钱|资金清查|逮捕令",
+      "score": 65,
+      "category": "冒充公检法"
+    },
+    {
+      "id": "kw_screen_share",
+      "pattern": "屏幕共享|下载会议软件|远程协助转账|开启共享屏幕|云视讯|银联会议",
+      "score": 60,
+      "category": "诱导屏幕共享"
+    },
+    {
+      "id": "kw_prize_fee",
+      "pattern": "中奖|领红包|先交手续费|保证金|解冻费|刷单返利",
+      "score": 50,
+      "category": "中奖/刷单诈骗"
+    },
+    {
+      "id": "kw_kefu_cancel",
+      "pattern": "百万保障|自动扣费|关闭免密|取消续费|客服退款",
+      "score": 55,
+      "category": "冒充客服关闭扣费"
+    },
+    {
+      "id": "kw_invest",
+      "pattern": "高额回报|稳赚不赔|内部消息|养老投资|原始股|大师带单",
+      "score": 50,
+      "category": "虚假养老投资"
+    },
+    {
+      "id": "kw_relative_emergency",
+      "pattern": "出车祸|急需用钱|手术费|换了新手机号|别告诉家里人",
+      "score": 45,
+      "category": "冒充亲友借钱"
+    },
+    {
+      "id": "kw_otp_steal",
+      "pattern": "把验证码发我|告诉我验证码|提供银行卡密码|转账到指定账户|安全账户转账",
+      "score": 60,
+      "category": "窃取验证码与转账"
+    }
+  ],
+  "url_patterns": [
+    "https?://[^\\s]*\\.(xyz|top|cc|vip|buzz|icu)(/|$)",
+    "https?://\\d{1,3}(?:\\.\\d{1,3}){3}(?::\\d+)?/"
+  ]
+}
