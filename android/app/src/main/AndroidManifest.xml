@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Network & Connectivity -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Voice & Camera (QR bind scanning) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- SMS Fraud Monitoring (Read + Overlay warning only; never abortBroadcast) -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <!-- Emergency Call to Family -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <!-- Notifications, Keep-alive & Foreground Services (Android 14) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Launcher / Target App Discovery -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:name=".app.ElderlyApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ElderlyAssistant">
+
+        <!-- Entry Role Router: chooses Elder vs Family and dispatches accordingly -->
+        <activity
+            android:name=".app.RoleRouterActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            CRITICAL RED LINE (spec §1.3 #4, review §1.1):
+            LauncherActivity MUST remain android:enabled="false" by default.
+            It is dynamically enabled ONLY after the user confirms the ELDER role via
+            LauncherComponentManager (PackageManager.setComponentEnabledSetting).
+            FAMILY devices must never see a Home launcher chooser popup.
+        -->
+        <activity
+            android:name=".elder.LauncherActivity"
+            android:clearTaskOnLaunch="true"
+            android:enabled="false"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:stateNotNeeded="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Family Mode Main Workspace -->
+        <activity
+            android:name=".family.FamilyMainActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+
+        <!-- Ticket 001 + 007 Diagnostics & Privacy Verification Activity -->
+        <activity
+            android:name=".app.DebugDiagnosticsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Phase 2 Hook: Core Accessibility Service (Teaching, AdBlock, Screen Fraud, Overlay) -->
+        <service
+            android:name=".accessibility.ElderAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Phase 2 Hook: Call Screening Service (API 29+ ROLE_CALL_SCREENING) -->
+        <service
+            android:name=".fraud.FraudCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- Phase 2 Hook: SMS Fraud Monitoring Receiver (Read + Alert Overlay only) -->
+        <receiver
+            android:name=".fraud.FraudSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Phase 2 Hook: Family Mode Keep-Alive Sync Foreground Service (SSE + 5s Fallback Poll) -->
+        <service
+            android:name=".family.FamilyGuardService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="elderly_safety_guardian_realtime_alerts" />
+        </service>
+
+    </application>
+
+</manifest>

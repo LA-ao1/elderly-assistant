@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">长辈掌上助手</string>
+    <string name="accessibility_service_label">长辈掌上助手守护与教学服务</string>
+    <string name="accessibility_service_description">用于提供悬浮操作教学引导、开屏广告跳过与高危诈骗页面风险提醒。遇到银行、支付密码、锁屏和验证码页面将自动停止采集以保护隐私。</string>
+</resources>
