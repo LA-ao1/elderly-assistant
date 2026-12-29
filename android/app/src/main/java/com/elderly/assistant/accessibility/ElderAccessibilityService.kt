@@ -26,6 +26,7 @@ class ElderAccessibilityService : AccessibilityService(), AccessibilityControlle
     override fun onServiceConnected() {
         super.onServiceConnected()
         _isServiceConnected.value = true
+        EngineModuleBootstrap.onServiceConnected(this, container)
         container.accessibilityEventBus.onServiceAttached(this)
     }
 
@@ -72,6 +73,7 @@ class ElderAccessibilityService : AccessibilityService(), AccessibilityControlle
 
     override fun onDestroy() {
         _isServiceConnected.value = false
+        EngineModuleBootstrap.onServiceDisconnected(container)
         container.accessibilityEventBus.onServiceDetached()
         super.onDestroy()
     }

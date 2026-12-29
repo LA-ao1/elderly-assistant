@@ -1,0 +1,137 @@
+{
+  "script_id": "hospital_register",
+  "title": "手机挂号",
+  "keywords": [
+    "挂号",
+    "手机挂号",
+    "预约挂号",
+    "看病",
+    "约医生",
+    "医院挂号"
+  ],
+  "target_package": "com.tencent.mm",
+  "entry_action": "LAUNCH_APP",
+  "sensitive_stop_pages": [
+    "WalletPayUI",
+    "RemittanceUI",
+    "WalletPayPwdUI",
+    "WalletCheckPwdUI"
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "narration": "第一步，请点屏幕最右下角的“我”",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "我",
+          "match": "EXACT"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "我",
+          "match": "EXACT"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.75, 0.92, 1.0, 1.0]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["服务", "支付", "收藏", "朋友圈"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "请看屏幕最下面一排，点最右边的“我”"
+    },
+    {
+      "step_id": 2,
+      "narration": "第二步，请点“服务”进入生活服务页面",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "服务",
+          "match": "EXACT"
+        },
+        {
+          "type": "TEXT",
+          "value": "支付",
+          "match": "EXACT"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "服务",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.04, 0.25, 0.96, 0.34]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["医疗健康", "钱包", "收付款", "生活缴费"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "请点绿色的“服务”这一行"
+    },
+    {
+      "step_id": 3,
+      "narration": "第三步，请点“医疗健康”图标",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "医疗健康",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "医疗健康",
+          "match": "CONTAINS"
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["预约挂号", "去挂号", "医院挂号", "科室挂号"]
+      },
+      "timeout_ms": 20000,
+      "deviation_hint": "如果没看到“医疗健康”，请手指往上轻轻滑一下屏幕"
+    },
+    {
+      "step_id": 4,
+      "narration": "第四步，请点“预约挂号”选择医院和科室",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "预约挂号",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "TEXT",
+          "value": "去挂号",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "预约挂号",
+          "match": "CONTAINS"
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["选择科室", "选择医院", "门诊预约", "确认挂号"]
+      },
+      "timeout_ms": 20000,
+      "deviation_hint": "请点页面里写着“预约挂号”的入口"
+    },
+    {
+      "step_id": 5,
+      "narration": "已经进入预约挂号页面啦，您可以选择医院和科室挂号",
+      "is_terminal": true
+    }
+  ]
+}

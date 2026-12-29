@@ -1,0 +1,123 @@
+{
+  "script_id": "wx_video_call",
+  "title": "微信视频通话",
+  "keywords": [
+    "视频通话",
+    "打视频",
+    "视频",
+    "看孙子",
+    "视频聊天"
+  ],
+  "target_package": "com.tencent.mm",
+  "entry_action": "LAUNCH_APP",
+  "sensitive_stop_pages": [
+    "WalletPayUI",
+    "RemittanceUI",
+    "WalletPayPwdUI"
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "narration": "第一步，请在聊天列表里点一下要视频通话的家人名字",
+      "locators": [
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.04, 0.14, 0.96, 0.26]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["更多功能按钮，已折叠", "按住 说话", "切换到按住说话", "切换到语音", "表情"]
+      },
+      "timeout_ms": 20000,
+      "deviation_hint": "请点聊天列表里想打视频的那位家人"
+    },
+    {
+      "step_id": 2,
+      "narration": "第二步，请点右下角的加号按钮",
+      "locators": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "更多功能按钮，已折叠",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "更多功能按钮",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.86, 0.90, 0.99, 0.99]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["视频通话", "相册", "拍摄"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "好像点偏了，请点输入框最右边的加号按钮"
+    },
+    {
+      "step_id": 3,
+      "narration": "第三步，请点写着“视频通话”的按钮",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "视频通话",
+          "match": "EXACT"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "视频通话",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.52, 0.62, 0.74, 0.75]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["语音通话", "取消", "正在等待对方接受邀请"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "请点下方写着“视频通话”的摄像机图标"
+    },
+    {
+      "step_id": 4,
+      "narration": "第四步，请点弹出菜单里的“视频通话”即可拨通",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "视频通话",
+          "match": "EXACT"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "视频通话",
+          "match": "EXACT"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.08, 0.73, 0.92, 0.82]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "WINDOW_CLASS_CONTAINS",
+        "values": ["VideoActivity", "Voip"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "请点弹出菜单里第一行的“视频通话”"
+    },
+    {
+      "step_id": 5,
+      "narration": "视频通话已经拨出啦，稍等家人接听就可以聊天了",
+      "is_terminal": true
+    }
+  ]
+}
