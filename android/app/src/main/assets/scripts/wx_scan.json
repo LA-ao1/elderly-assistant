@@ -1,0 +1,80 @@
+{
+  "script_id": "wx_scan",
+  "title": "微信扫一扫",
+  "keywords": [
+    "扫码",
+    "扫一扫",
+    "扫二维码",
+    "付钱扫码",
+    "微信扫码"
+  ],
+  "target_package": "com.tencent.mm",
+  "entry_action": "LAUNCH_APP",
+  "sensitive_stop_pages": [
+    "WalletPayUI",
+    "RemittanceUI",
+    "WalletPayPwdUI",
+    "WalletCheckPwdUI"
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "narration": "第一步，请点右上角的加号按钮",
+      "locators": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "更多功能按钮",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "TEXT",
+          "value": "更多功能按钮",
+          "match": "EXACT"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.85, 0.03, 0.99, 0.11]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["扫一扫", "发起群聊"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "好像点偏了，请点右上角的加号按钮"
+    },
+    {
+      "step_id": 2,
+      "narration": "第二步，请点菜单里的扫一扫",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "扫一扫",
+          "match": "EXACT"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "扫一扫",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.55, 0.17, 0.96, 0.26]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "WINDOW_CLASS_CONTAINS",
+        "values": ["BaseScanUI", "Scan"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "请看弹窗里写着“扫一扫”的这一行"
+    },
+    {
+      "step_id": 3,
+      "narration": "已经打开扫码框啦，把手机对准二维码就可以了",
+      "is_terminal": true
+    }
+  ]
+}

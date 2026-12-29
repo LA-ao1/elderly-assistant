@@ -1,0 +1,130 @@
+{
+  "script_id": "wx_red_packet",
+  "title": "微信发红包",
+  "keywords": [
+    "发红包",
+    "红包",
+    "微信红包",
+    "给孙子发红包",
+    "转钱给家人"
+  ],
+  "target_package": "com.tencent.mm",
+  "entry_action": "LAUNCH_APP",
+  "sensitive_stop_pages": [
+    "WalletPayUI",
+    "RemittanceUI",
+    "WalletPayPwdUI",
+    "WalletCheckPwdUI",
+    "WalletPwdConfirmUI",
+    "LuckMoneyPayUI",
+    "SafeKeyboard",
+    "SecurityKeyboard",
+    "PasswordKeyboard",
+    "PaymentConfirm"
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "narration": "第一步，请在聊天列表里点一下要发红包的家人名字",
+      "locators": [
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.04, 0.14, 0.96, 0.26]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["更多功能按钮，已折叠", "按住 说话", "切换到按住说话", "切换到语音", "表情"]
+      },
+      "timeout_ms": 20000,
+      "deviation_hint": "请点微信聊天列表里您要发红包的那位家人"
+    },
+    {
+      "step_id": 2,
+      "narration": "第二步，请点右下角的加号按钮",
+      "locators": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "更多功能按钮，已折叠",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "更多功能按钮",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.86, 0.90, 0.99, 0.99]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["红包", "相册", "拍摄"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "好像点偏了，请点输入框最右边的加号按钮"
+    },
+    {
+      "step_id": 3,
+      "narration": "第三步，请点下面写着“红包”的图标",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "红包",
+          "match": "EXACT"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "红包",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.04, 0.75, 0.26, 0.89]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["塞钱进红包", "发红包", "总金额", "单个金额"]
+      },
+      "timeout_ms": 15000,
+      "deviation_hint": "请在底部图标里找到红色的“红包”点一下"
+    },
+    {
+      "step_id": 4,
+      "narration": "第四步，请填写金额后点“塞钱进红包”。接下来输入密码请自己核对金额，助手将自动退出保护您的隐私",
+      "locators": [
+        {
+          "type": "TEXT",
+          "value": "塞钱进红包",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "塞钱进红包",
+          "match": "CONTAINS"
+        },
+        {
+          "type": "REGION_FALLBACK",
+          "rect_ratio": [0.16, 0.56, 0.84, 0.68]
+        }
+      ],
+      "expected_action": "CLICK",
+      "advance_condition": {
+        "type": "ANY_TEXT_APPEAR",
+        "values": ["请输入支付密码", "输入支付密码", "确认支付", "安全键盘"]
+      },
+      "timeout_ms": 25000,
+      "deviation_hint": "填好金额后，请点中间红色的“塞钱进红包”按钮"
+    },
+    {
+      "step_id": 5,
+      "narration": "接下来请输入密码，注意核对金额，助手已退出保护您的隐私",
+      "is_terminal": true
+    }
+  ]
+}
