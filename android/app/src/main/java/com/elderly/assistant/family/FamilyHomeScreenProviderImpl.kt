@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -170,7 +170,7 @@ class DefaultFamilyHomeScreenProvider(
                                     }
                                 },
                             ) {
-                                Icon(Icons.Filled.ReceiptLong, contentDescription = "代缴账单")
+                                Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = "代缴账单")
                             }
                         },
                         label = { Text(FamilyTab.BILLS.title, style = MaterialTheme.typography.labelSmall) },

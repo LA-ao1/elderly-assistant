@@ -2,6 +2,7 @@ package com.elderly.assistant.fraud
 
 import android.content.Context
 import com.elderly.assistant.app.AppContainer
+import com.elderly.assistant.overlay.AccessibilityOverlayController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -72,7 +73,14 @@ object FraudModuleBootstrap {
         ruleRepository.loadInitialRules()
 
         val warningPresenter = FraudWarningPresenter(
-            overlayControllerProvider = { container.overlayController },
+            overlayControllerProvider = {
+                val controller = container.overlayController
+                if (controller is AccessibilityOverlayController && !controller.isServiceAttached) {
+                    null
+                } else {
+                    controller
+                }
+            },
             ttsSpeaker = container.ttsManager,
             sessionStore = container.sessionStore,
             fallbackNotifier = AndroidFraudFallbackNotifier(appContext),

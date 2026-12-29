@@ -102,6 +102,11 @@ fun ElderBindScreen(
                         session.emergencyPhone = data.emergencyPhone
                     }
                     boundSuccessFamily = data.familyName
+                    // Immediately sync latest fraud rules & flush any queued offline alerts after binding.
+                    scope.launch {
+                        runCatching { container.fraudDetector?.syncRulesIfNeeded(true) }
+                        runCatching { container.fraudDetector?.flushOfflineAlerts() }
+                    }
                     container.ttsManager.speak(
                         "已成功绑定${data.familyName}，接下来请由儿女帮您开启手机权限",
                         interrupt = true,

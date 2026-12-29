@@ -101,8 +101,8 @@ class NarrationBarOverlayView(context: Context) : LinearLayout(context) {
             setOnClickListener { runDebounced { onCallFamilyCallback?.invoke() } }
         }
 
-        buttonRow.addView(replayButton, rowButtonParams(marginEndDp = 8))
-        buttonRow.addView(exitButton, rowButtonParams(marginEndDp = 8))
+        buttonRow.addView(replayButton, rowButtonParams(marginEndDp = ACTION_BUTTON_SPACING_DP))
+        buttonRow.addView(exitButton, rowButtonParams(marginEndDp = ACTION_BUTTON_SPACING_DP))
         buttonRow.addView(callFamilyButton, rowButtonParams(marginEndDp = 0))
 
         cardContainer.addView(
@@ -158,8 +158,8 @@ class NarrationBarOverlayView(context: Context) : LinearLayout(context) {
             setTextColor(textColor)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp)
             typeface = Typeface.DEFAULT_BOLD
-            minHeight = dp(56)
-            minimumHeight = dp(56)
+            minHeight = dp(ACTION_BUTTON_MIN_HEIGHT_DP)
+            minimumHeight = dp(ACTION_BUTTON_MIN_HEIGHT_DP)
             setPadding(dp(8), dp(8), dp(8), dp(8))
             background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
@@ -186,4 +186,9 @@ class NarrationBarOverlayView(context: Context) : LinearLayout(context) {
     }
 
     private fun dp(value: Int): Int = (value * density).toInt()
+
+    companion object {
+        const val ACTION_BUTTON_MIN_HEIGHT_DP: Int = 64
+        const val ACTION_BUTTON_SPACING_DP: Int = 12
+    }
 }

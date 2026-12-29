@@ -80,5 +80,7 @@ class OverlayLayoutPolicyTest {
         assertEquals(0xFFD32F2F.toInt(), OverlayLayoutPolicy.FRAUD_RED_COLOR)
         assertEquals(4f, OverlayLayoutPolicy.HIGHLIGHT_STROKE_DP)
         assertTrue(OverlayLayoutPolicy.NARRATION_MIN_TEXT_SP >= 22f)
+        assertEquals(64, NarrationBarOverlayView.ACTION_BUTTON_MIN_HEIGHT_DP)
+        assertEquals(12, NarrationBarOverlayView.ACTION_BUTTON_SPACING_DP)
     }
 }
